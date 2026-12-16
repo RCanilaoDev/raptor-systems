@@ -46,31 +46,34 @@
     }
   }
 
-  let active = path.startsWith(prefix) || (isContact && fromOffer);
-  try {
-    if (path.startsWith(prefix)) sessionStorage.setItem('raptor_optimization_funnel', '1');
-    if (isContact && sessionStorage.getItem('raptor_optimization_funnel') === '1') active = true;
-  } catch (_) { /* URL attribution still works when storage is unavailable. */ }
-  // Record all contact visits, but only attribute campaign events to campaign visitors.
-  if (location.hostname === 'raptorconsultinggroup.com' && (path.startsWith(prefix) || isContact)) {
-    if (!window.clarity) {
-      window.clarity = function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
-    }
-    if (!document.querySelector('script[src*="clarity.ms/tag/"]')) {
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = 'https://www.clarity.ms/tag/yx5u4ujbkh';
-      document.head.appendChild(script);
-    }
-  }
-  if (!active) return;
+  const consent = window.raptorConsent;
+  if (!consent) return;
   const stage = isContact ? 'contact' : !path.includes('/services/') ? 'landing' : 'service';
-  function track(event, extra = {}) {
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event, funnel_name: 'website_optimization', funnel_stage: stage, ...extra });
-    if (typeof window.clarity === 'function') window.clarity('event', event);
+  let active = false;
+  let viewed = { analytics: false, replay: false };
+  function track(event, extra = {}, targets = consent) {
+    if (!active) return;
+    if (targets.analytics && consent.analytics) {
+      window.dataLayer.push({ event, funnel_name: 'website_optimization', funnel_stage: stage, ...extra });
+    }
+    if (targets.replay && consent.replay && typeof window.clarity === 'function') window.clarity('event', event);
   }
-  track('optimization_' + stage + '_view');
+  function update() {
+    active = false;
+    if (consent.analytics || consent.replay) {
+      active = path.startsWith(prefix) || (isContact && fromOffer);
+      try {
+        if (path.startsWith(prefix)) sessionStorage.setItem('raptor_optimization_funnel', '1');
+        if (isContact && sessionStorage.getItem('raptor_optimization_funnel') === '1') active = true;
+      } catch { /* The fixed campaign URL can still provide attribution. */ }
+    }
+    track('optimization_' + stage + '_view', {}, {
+      analytics: !viewed.analytics, replay: !viewed.replay
+    });
+    viewed = { analytics: consent.analytics, replay: consent.replay };
+  }
+  document.addEventListener('raptor:privacy', update);
+  update();
   document.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link) return;

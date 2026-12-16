@@ -4,10 +4,8 @@ import html, json, re, xml.etree.ElementTree as ET
 
 ROOT=Path(__file__).resolve().parents[1]; BASE="https://raptorconsultinggroup.com"
 OG_IMAGE=BASE+"/assets/raptor-consulting-logo-img-header.webp"
-GTM_HEAD="""<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-TZVZGCSP');</script>
-<!-- End Google Tag Manager -->"""
-GTM_BODY='''<!-- Google Tag Manager (noscript) --><noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-TZVZGCSP" style="display:none;visibility:hidden" title="Google Tag Manager" width="0"></iframe></noscript><!-- End Google Tag Manager (noscript) -->'''
+CONSENT_HEAD="""<link rel="stylesheet" href="/assets/consent.css?v=1"/>
+<script defer src="/assets/consent.js?v=1"></script>"""
 FAVICONS='''<link href="/favicon.ico?v=16.01" rel="icon" sizes="any"/><link href="/assets/raptor-consulting-favicon-32.png?v=16.01" rel="icon" sizes="32x32" type="image/png"/><link href="/assets/raptor-consulting-favicon-16.png?v=16.01" rel="icon" sizes="16x16" type="image/png"/><link href="/assets/raptor-consulting-apple-touch-icon.png?v=16.01" rel="apple-touch-icon" sizes="180x180"/>'''
 
 root=ET.parse(ROOT/"sitemap.xml").getroot(); ns={"s":"http://www.sitemaps.org/schemas/sitemap/0.9"}
@@ -26,8 +24,8 @@ for canonical in urls:
       f'<meta content="{html.escape(description)}" name="twitter:description"/><meta content="{OG_IMAGE}" name="twitter:image"/>')
     text=text.replace('<meta content="#1A75C7" name="theme-color"/>', '<meta content="#1A75C7" name="theme-color"/>'+social)
     text=re.sub(r'(?:<link href="/?favicon\.ico[^>]*>|<link href="/?assets/raptor-consulting-(?:favicon-(?:32|16)|apple-touch-icon)[^>]*>)+',FAVICONS,text)
-    if 'GTM-TZVZGCSP' not in text.split('</head>',1)[0]: text=text.replace('<head>','<head>\n'+GTM_HEAD,1)
-    if 'googletagmanager.com/ns.html' not in text: text=text.replace('<body','<body',1).replace('>', '>'+GTM_BODY,1) if text.startswith('<body') else re.sub(r'(<body[^>]*>)',r'\1'+GTM_BODY,text,count=1)
+    if 'googletagmanager.com/' in text: raise ValueError(f"Remove direct GTM markup from {file}")
+    if '/assets/consent.js?' not in text: text=text.replace('<head>','<head>\n'+CONSENT_HEAD,1)
     match=re.search(r'<script(?: data-raptor-schema="v1")? type="application/ld\+json">(.*?)</script>',text,re.S)
     if match:
       data=json.loads(match.group(1)); graph=data.setdefault('@graph',[])

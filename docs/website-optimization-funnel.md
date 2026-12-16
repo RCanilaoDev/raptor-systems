@@ -15,11 +15,11 @@ Website optimization and enhanced SEO service pages. The initial consultation de
 
 ## Measurement implemented
 
-The campaign pages and contact page load `assets/website-optimization-funnel.js`. Existing GTM container: GTM-TZVZGCSP. Funnel attribution uses session storage and a fixed URL source value; no form values or personal information are sent as event properties. Normal noncampaign contact visits do not create campaign events.
+The campaign pages and contact page load `assets/website-optimization-funnel.js`. Existing GTM container: GTM-TZVZGCSP. After permission, funnel attribution uses session storage and a fixed URL source value. No form values or personal information are sent as event properties. Normal noncampaign contact visits do not create campaign events.
 
 Data layer events: `optimization_landing_view`, `optimization_service_view`, `optimization_contact_view`, `optimization_service_click`, `optimization_consultation_click`, `optimization_contact_click` (contact_method: call/email/text).
 
-Clarity is installed directly by the shared campaign script using the supplied project ID. It loads on both campaign routes and Contact; the code checks for an existing tag to avoid inserting a second one. Do not add another Clarity tag in GTM. Campaign events are attributed only to visitors who entered the funnel. GA4 still requires matching GTM event tags.
+Only `assets/consent.js` can load Clarity, after recording consent on the two campaign pages and Contact. The consent script also prevents the existing Clarity template inside GTM from firing. Campaign events go to each authorized tool separately. GA4 still requires corresponding GTM event tags. See [consent verification](consent-verification.md).
 
 ## Consultation form
 
