@@ -14,7 +14,7 @@
 - Verify `/404.html`, one intentionally invalid URL, all legacy flat URLs, and trailing-slash canonical URLs.
 - Confirm `styles.min.css?v=16.10` and `script.min.js?v=16.10` return HTTP 200 and the JavaScript loads with `defer`.
 - Confirm all images return HTTP 200, retain their dimensions, and footer graphics lazy-load.
-- Confirm Google Tag Manager container `GTM-TZVZGCSP` loads once and GA4 real-time traffic is visible.
+- Complete the [consent checks](consent-verification.md). Confirm Google Tag Manager loads once after analytics permission and remains off when declined.
 
 ## Search verification
 

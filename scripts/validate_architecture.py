@@ -33,7 +33,7 @@ for absolute in urls:
  for key in ("robots","twitter:card","twitter:title","twitter:description","twitter:image","og:type","og:title","og:description","og:url","og:image"):
   if not p.metas.get(key): errors.append(f"SOCIAL/ROBOTS {path}: missing {key}")
  if p.metas.get("og:url")!=absolute: errors.append(f"OG URL {path}: {p.metas.get('og:url')}")
- if "GTM-TZVZGCSP" not in text or "googletagmanager.com/ns.html" not in text: errors.append(f"GTM {path}")
+ if text.count('/assets/consent.js?') != 1 or 'data-cookie-settings' not in text or re.search(r'googletagmanager\.com/|clarity\.ms/tag/',text): errors.append(f"CONSENT {path}")
  try:
   graph=json.loads(p.schema[0]).get("@graph",[])
   ids={x.get("@id") for x in graph}
