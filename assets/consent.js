@@ -226,3 +226,18 @@
   document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
   sync();
 })();
+
+/* Ensure the public legal links remain available in legacy footer markup.
+   This does not read or alter consent, cookies, visitor data or tracking. */
+(() => {
+  function ensureFooterTermsLink() {
+    document.querySelectorAll('footer.site-footer .rc-links').forEach(links => {
+      if (links.querySelector('a[href="/terms/"]')) return;
+      const link = document.createElement('a');
+      link.href = '/terms/';
+      link.textContent = 'Terms';
+      links.appendChild(link);
+    });
+  }
+  ensureFooterTermsLink();
+})();
