@@ -1,4 +1,4 @@
-/* AI Training: page-specific layout using Raptor's existing visual system. */
+/* AI Training: page-specific layout using Raptor's existing visual system. Revision 2: dimensional panels and alignment. */
 .ai-page { --ai-border: var(--line); }
 .ai-page .section { padding-block: clamp(50px, 6.5vw, 90px); }
 .ai-page h2 { margin: 0; line-height: 1.14; font-size: clamp(1.85rem, 3.45vw, 2.8rem); letter-spacing: -.035em; }
@@ -16,7 +16,7 @@
 .ai-engage-item p { margin:0; font-size:.95rem; }
 .ai-node { display:grid; place-items:center; width:38px; height:38px; border:1px solid var(--line-bright); color:var(--cyan); font:600 .85rem/1 ui-monospace,monospace; }
 .ai-page .ai-panel-note { border-top:1px solid var(--ai-border); padding-top:20px; color:#b2c5d6; font-size:.9rem; margin:0; }
-.ai-section-head { display:grid; grid-template-columns:minmax(0, 1.4fr) minmax(0,1fr); align-items:end; gap:20px 54px; margin-bottom:32px; }
+.ai-section-head { display:grid; grid-template-columns:minmax(0, 1.4fr) minmax(0,1fr); align-items:start; gap:20px 54px; margin-bottom:32px; }
 .ai-section-head>p { margin:0; }
 .ai-section-head .section-label { margin-bottom:10px; }
 .ai-path-grid,.ai-proof-grid,.ai-trust-grid,.ai-expect-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
@@ -95,4 +95,270 @@
  .ai-tools { grid-template-columns:1fr; }
  .ai-consult .hero-actions,.ai-hero-copy .hero-actions { display:grid; grid-template-columns:1fr; }
  .ai-page .button { max-width:100%; white-space:normal; text-align:center; }
+}
+
+
+/* The Website Optimization page uses clipped corners, restrained technical
+   texture and cyan edge accents. Keep that vocabulary local to AI Training. */
+.ai-page {
+  --ai-edge: rgba(103, 201, 255, .23);
+  --ai-edge-bright: rgba(103, 201, 255, .46);
+  --ai-surface: linear-gradient(145deg,#11263b 0%,#0b1929 43%,#06101b 100%);
+  --ai-grid-line: rgba(109, 182, 237, .045);
+}
+.ai-page .ai-hero {
+  position: relative;
+  isolation: isolate;
+}
+.ai-page .ai-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 5%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 76% 20%,rgba(36, 112, 180, .19),transparent 55%),
+    linear-gradient(90deg,var(--ai-grid-line) 1px,transparent 1px),
+    linear-gradient(0deg,var(--ai-grid-line) 1px,transparent 1px);
+  background-size: auto,40px 40px,40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse at 72% 30%,#000 9%,transparent 78%);
+  mask-image: radial-gradient(ellipse at 72% 30%,#000 9%,transparent 78%);
+}
+.ai-page .section-deep {
+  background:
+    radial-gradient(ellipse at 83% 7%,rgba(38, 101, 166, .16),transparent 61%),
+    radial-gradient(ellipse at 7% 90%,rgba(24, 73, 119, .10),transparent 50%),
+    linear-gradient(90deg,rgba(85,155,210,.022) 1px,transparent 1px),
+    linear-gradient(0deg,rgba(85,155,210,.022) 1px,transparent 1px),
+    linear-gradient(180deg,#07101b,#060d16 68%,#081321);
+  background-size: auto,auto,56px 56px,56px 56px,auto;
+  border-block: 1px solid rgba(86,150,207,.17);
+}
+/* Two nested chamfered polygons retain a continuous diagonal border.
+   The panel itself supplies the edge; the inset plane supplies the texture. */
+.ai-page :is(.ai-engagement,.ai-path-card,.ai-info-card,.ai-program,.ai-framework-grid li,.ai-tool,.ai-hqcp,.ai-inline-cta,.ai-faq details,.ai-consult) {
+  --ai-cut: 20px;
+  --ai-panel-edge: var(--ai-edge);
+  --ai-panel-surface: var(--ai-surface);
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  background: linear-gradient(132deg,var(--ai-panel-edge),rgba(43,86,126,.2) 42%,rgba(69,142,205,.32));
+  clip-path: polygon(0 0,calc(100% - var(--ai-cut)) 0,100% var(--ai-cut),100% 100%,var(--ai-cut) 100%,0 calc(100% - var(--ai-cut)));
+}
+.ai-page :is(.ai-engagement,.ai-path-card,.ai-info-card,.ai-program,.ai-framework-grid li,.ai-tool,.ai-hqcp,.ai-inline-cta,.ai-faq details,.ai-consult)::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: polygon(0 0,calc(100% - var(--ai-cut) + 1px) 0,100% calc(var(--ai-cut) - 1px),100% 100%,calc(var(--ai-cut) - 1px) 100%,0 calc(100% - var(--ai-cut) + 1px));
+  background:
+    radial-gradient(ellipse at 95% 0%,rgba(44,126,196,.15),transparent 65%),
+    linear-gradient(90deg,var(--ai-grid-line) 1px,transparent 1px),
+    linear-gradient(0deg,var(--ai-grid-line) 1px,transparent 1px),
+    var(--ai-panel-surface);
+  background-size: auto,38px 38px,38px 38px,auto;
+  box-shadow: inset 0 1px 0 rgba(159,208,247,.10),inset 0 0 36px rgba(28,105,177,.055);
+}
+.ai-page :is(.ai-engagement,.ai-path-card,.ai-info-card,.ai-program,.ai-framework-grid li,.ai-tool,.ai-consult)::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  right: calc(var(--ai-cut) + 8px);
+  width: clamp(24px,4vw,58px);
+  height: 1px;
+  background: linear-gradient(90deg,transparent,rgba(87,176,246,.55));
+  box-shadow: 0 5px 0 rgba(63,155,233,.13);
+  pointer-events: none;
+}
+.ai-page .ai-engagement {
+  --ai-cut: 25px;
+  --ai-panel-edge: var(--ai-edge-bright);
+  --ai-panel-surface: linear-gradient(145deg,#142e48,#0a1a2a 52%,#060d17);
+  min-width: 0;
+}
+.ai-page .ai-engage-item {
+  border-color: rgba(103,201,255,.13);
+}
+.ai-page .ai-node {
+  border-color: rgba(103,201,255,.34);
+  background: linear-gradient(145deg,#173c5f,#091a2b);
+  box-shadow: inset 0 1px 0 #9bd5ff20;
+}
+.ai-page .ai-path-card.ai-path-primary {
+  --ai-panel-edge: var(--ai-edge-bright);
+  --ai-panel-surface: linear-gradient(145deg,#16354e 0%,#0d2237 48%,#091421 100%);
+}
+.ai-page .ai-path-card,
+.ai-page .ai-info-card {
+  padding: clamp(26px,3.5vw,40px);
+  box-sizing: border-box;
+}
+.ai-page .ai-proof-grid {
+  align-items: stretch;
+  gap: 18px;
+}
+.ai-page .ai-proof-grid .ai-info-card {
+  padding: clamp(25px,3.25vw,36px);
+}
+.ai-page .ai-proof-grid .ai-info-card:nth-child(3) {
+  --ai-panel-edge: rgba(103,201,255,.37);
+  --ai-panel-surface: linear-gradient(145deg,#12314b,#0a1726 65%);
+}
+.ai-page .ai-section-head {
+  align-items: start;
+}
+.ai-page .ai-section-head > h2,
+.ai-page .ai-section-head > p {
+  align-self: start;
+}
+.ai-page .ai-section-head > p {
+  margin-top: 2px;
+  max-width: 56ch;
+}
+.ai-page .ai-programs {
+  display: grid;
+  gap: 15px;
+  border: 0;
+}
+.ai-page .ai-program {
+  padding: clamp(26px,3.6vw,40px);
+  gap: 22px clamp(26px,5vw,58px);
+}
+.ai-page .ai-program:nth-child(even) {
+  --ai-panel-surface: linear-gradient(215deg,#142a40,#091625 62%,#07101b);
+}
+.ai-page .ai-program-heading {
+  min-width: 0;
+}
+.ai-page .ai-program-copy {
+  min-width: 0;
+}
+.ai-page .ai-takeaway {
+  background: linear-gradient(90deg,rgba(37,108,169,.22),rgba(22,50,77,.11));
+  border-left-color: rgba(103,201,255,.68);
+}
+.ai-page .ai-framework-grid {
+  gap: 16px;
+}
+.ai-page .ai-framework-grid li,
+.ai-page .ai-tool {
+  --ai-cut: 15px;
+  padding: 25px 23px;
+}
+.ai-page .ai-step-number {
+  color: var(--cyan);
+  background: linear-gradient(135deg,#13334e,#091827);
+  border: 1px solid rgba(103,201,255,.2);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+}
+.ai-page .ai-hqcp {
+  --ai-panel-edge: var(--ai-edge-bright);
+  --ai-panel-surface: linear-gradient(110deg,#12314b,#081521 70%);
+  padding: clamp(26px,3vw,34px);
+}
+.ai-page .ai-tools {
+  gap: 12px;
+  border: 0;
+}
+.ai-page .ai-tool h3 {
+  overflow-wrap: anywhere;
+}
+.ai-page .ai-tool {
+  padding: 26px 18px 21px;
+}
+.ai-page .ai-tools-note {
+  margin-top: 22px;
+  line-height: 1.65;
+}
+.ai-page .ai-faq details {
+  --ai-cut: 12px;
+  --ai-panel-surface: linear-gradient(115deg,#102437,#091522);
+}
+.ai-page .ai-faq details[open] {
+  --ai-panel-edge: var(--ai-edge-bright);
+  --ai-panel-surface: linear-gradient(115deg,#15314a,#0a1827);
+}
+.ai-page .ai-faq summary:focus-visible {
+  outline-offset: -3px;
+}
+.ai-page .ai-consult {
+  --ai-cut: 26px;
+  --ai-panel-edge: var(--ai-edge-bright);
+  --ai-panel-surface: radial-gradient(ellipse at 50% 0%,#1b4c71,transparent 75%),#071421;
+}
+/* Shared legacy .text-link is position:absolute, designed for old fixed
+   cards. All links here must participate in layout, including the proof row. */
+.ai-page .text-link {
+  position: static;
+  inset: auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: .4em;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  max-width: 100%;
+  min-width: 0;
+  font-size: .79rem;
+  letter-spacing: .045em;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.ai-page .ai-path-card > .text-link,
+.ai-page .ai-trust-card > .text-link {
+  margin-top: auto;
+  padding-top: 14px;
+}
+.ai-page .ai-relevant-links {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 11px;
+  margin-top: 20px;
+}
+.ai-page .ai-relevant-links > .text-link {
+  display: block;
+  align-self: stretch;
+  padding: 13px 16px;
+  border-top: 1px solid rgba(103,201,255,.23);
+  background: linear-gradient(100deg,rgba(18,44,69,.60),rgba(8,19,32,.20));
+  text-transform: none;
+  font-size: .84rem;
+}
+/* Centering must not depend on transform: the reduced-motion stylesheet
+   and offline preview may disable transforms. Preserve the vertical reveal. */
+.ai-training-page .footer-brand-mark .footer-split-logo__bird {
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  transform: translateY(26px);
+}
+.ai-training-page .footer-split-logo.is-visible .footer-split-logo__bird {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-training-page .footer-brand-mark .footer-split-logo__bird {
+    transform: none !important;
+  }
+}
+@media (max-width: 1000px) {
+  .ai-page .ai-relevant-links {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ai-page .ai-tools {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .ai-page .ai-tools > :last-child {grid-column:1 / -1;}
+}
+@media (max-width: 760px) {
+  .ai-page .ai-section-head > p {margin-top:0;}
+  .ai-page .ai-program {gap: 15px;padding:26px 23px;}
+  .ai-page .ai-relevant-links {gap:10px;}
+  .ai-page .ai-framework-grid li {padding:23px 20px;}
+  .ai-page :is(.ai-engagement,.ai-path-card,.ai-info-card,.ai-program,.ai-consult) {--ai-cut:16px;}
+  .ai-page .ai-hqcp,.ai-page .ai-inline-cta {padding:24px 20px;}
+}
+@media (max-width: 420px) {
+  .ai-page .ai-tools,.ai-page .ai-relevant-links {grid-template-columns:1fr;}
+  .ai-page .ai-tools > :last-child {grid-column:auto;}
+  .ai-page .ai-relevant-links > .text-link {padding:13px 14px;}
 }
