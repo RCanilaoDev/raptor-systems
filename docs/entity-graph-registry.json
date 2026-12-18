@@ -1,7 +1,7 @@
 {
   "version": "16.08",
   "base_url": "https://raptorconsultinggroup.com/",
-  "canonical_page_count": 39,
+  "canonical_page_count": 40,
   "nodes": [
     {
       "id": "https://raptorconsultinggroup.com/#logo",
@@ -12,6 +12,7 @@
         "https://raptorconsultinggroup.com/",
         "https://raptorconsultinggroup.com/about/",
         "https://raptorconsultinggroup.com/about/ricardo-canilao/",
+        "https://raptorconsultinggroup.com/ai-training/",
         "https://raptorconsultinggroup.com/contact/",
         "https://raptorconsultinggroup.com/insights/",
         "https://raptorconsultinggroup.com/insights/commerce/",
@@ -59,6 +60,7 @@
         "https://raptorconsultinggroup.com/",
         "https://raptorconsultinggroup.com/about/",
         "https://raptorconsultinggroup.com/about/ricardo-canilao/",
+        "https://raptorconsultinggroup.com/ai-training/",
         "https://raptorconsultinggroup.com/contact/",
         "https://raptorconsultinggroup.com/insights/",
         "https://raptorconsultinggroup.com/insights/commerce/",
@@ -115,6 +117,7 @@
         "https://raptorconsultinggroup.com/",
         "https://raptorconsultinggroup.com/about/",
         "https://raptorconsultinggroup.com/about/ricardo-canilao/",
+        "https://raptorconsultinggroup.com/ai-training/",
         "https://raptorconsultinggroup.com/contact/",
         "https://raptorconsultinggroup.com/insights/",
         "https://raptorconsultinggroup.com/insights/commerce/",
@@ -199,6 +202,78 @@
       ]
     },
     {
+      "id": "https://raptorconsultinggroup.com/ai-training/#ai-essentials",
+      "types": [
+        "Service"
+      ],
+      "defined_on": [
+        "https://raptorconsultinggroup.com/ai-training/"
+      ]
+    },
+    {
+      "id": "https://raptorconsultinggroup.com/ai-training/#breadcrumb",
+      "types": [
+        "BreadcrumbList"
+      ],
+      "defined_on": [
+        "https://raptorconsultinggroup.com/ai-training/"
+      ]
+    },
+    {
+      "id": "https://raptorconsultinggroup.com/ai-training/#business-operations",
+      "types": [
+        "Service"
+      ],
+      "defined_on": [
+        "https://raptorconsultinggroup.com/ai-training/"
+      ]
+    },
+    {
+      "id": "https://raptorconsultinggroup.com/ai-training/#integration-advisory",
+      "types": [
+        "Service"
+      ],
+      "defined_on": [
+        "https://raptorconsultinggroup.com/ai-training/"
+      ]
+    },
+    {
+      "id": "https://raptorconsultinggroup.com/ai-training/#marketing-ecommerce",
+      "types": [
+        "Service"
+      ],
+      "defined_on": [
+        "https://raptorconsultinggroup.com/ai-training/"
+      ]
+    },
+    {
+      "id": "https://raptorconsultinggroup.com/ai-training/#search-digital-growth",
+      "types": [
+        "Service"
+      ],
+      "defined_on": [
+        "https://raptorconsultinggroup.com/ai-training/"
+      ]
+    },
+    {
+      "id": "https://raptorconsultinggroup.com/ai-training/#service",
+      "types": [
+        "Service"
+      ],
+      "defined_on": [
+        "https://raptorconsultinggroup.com/ai-training/"
+      ]
+    },
+    {
+      "id": "https://raptorconsultinggroup.com/ai-training/#webpage",
+      "types": [
+        "WebPage"
+      ],
+      "defined_on": [
+        "https://raptorconsultinggroup.com/ai-training/"
+      ]
+    },
+    {
       "id": "https://raptorconsultinggroup.com/contact/#breadcrumb",
       "types": [
         "BreadcrumbList"
@@ -253,6 +328,15 @@
       ]
     },
     {
+      "id": "https://raptorconsultinggroup.com/insights/commerce/#topics",
+      "types": [
+        "ItemList"
+      ],
+      "defined_on": [
+        "https://raptorconsultinggroup.com/insights/commerce/"
+      ]
+    },
+    {
       "id": "https://raptorconsultinggroup.com/insights/commerce/#webpage",
       "types": [
         "CollectionPage"
@@ -271,6 +355,15 @@
       ]
     },
     {
+      "id": "https://raptorconsultinggroup.com/insights/search/#topics",
+      "types": [
+        "ItemList"
+      ],
+      "defined_on": [
+        "https://raptorconsultinggroup.com/insights/search/"
+      ]
+    },
+    {
       "id": "https://raptorconsultinggroup.com/insights/search/#webpage",
       "types": [
         "CollectionPage"
@@ -283,6 +376,15 @@
       "id": "https://raptorconsultinggroup.com/insights/web-operations/#breadcrumb",
       "types": [
         "BreadcrumbList"
+      ],
+      "defined_on": [
+        "https://raptorconsultinggroup.com/insights/web-operations/"
+      ]
+    },
+    {
+      "id": "https://raptorconsultinggroup.com/insights/web-operations/#topics",
+      "types": [
+        "ItemList"
       ],
       "defined_on": [
         "https://raptorconsultinggroup.com/insights/web-operations/"
@@ -847,6 +949,15 @@
       ]
     },
     {
+      "id": "https://raptorconsultinggroup.com/work/case-studies/#cases",
+      "types": [
+        "ItemList"
+      ],
+      "defined_on": [
+        "https://raptorconsultinggroup.com/work/case-studies/"
+      ]
+    },
+    {
       "id": "https://raptorconsultinggroup.com/work/case-studies/#webpage",
       "types": [
         "CollectionPage"
@@ -1018,6 +1129,15 @@
       ]
     },
     {
+      "id": "https://raptorconsultinggroup.com/work/systems/hqcp/#protocol",
+      "types": [
+        "HowTo"
+      ],
+      "defined_on": [
+        "https://raptorconsultinggroup.com/work/systems/hqcp/"
+      ]
+    },
+    {
       "id": "https://raptorconsultinggroup.com/work/systems/hqcp/#webpage",
       "types": [
         "WebPage"
@@ -1030,6 +1150,15 @@
       "id": "https://raptorconsultinggroup.com/work/systems/web-production-system/#breadcrumb",
       "types": [
         "BreadcrumbList"
+      ],
+      "defined_on": [
+        "https://raptorconsultinggroup.com/work/systems/web-production-system/"
+      ]
+    },
+    {
+      "id": "https://raptorconsultinggroup.com/work/systems/web-production-system/#process",
+      "types": [
+        "HowTo"
       ],
       "defined_on": [
         "https://raptorconsultinggroup.com/work/systems/web-production-system/"
@@ -2715,6 +2844,18 @@
       "page": "https://raptorconsultinggroup.com/work/case-studies/"
     },
     {
+      "source": "https://raptorconsultinggroup.com/work/case-studies/#webpage",
+      "property": "breadcrumb",
+      "target": "https://raptorconsultinggroup.com/work/case-studies/#breadcrumb",
+      "page": "https://raptorconsultinggroup.com/work/case-studies/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/work/case-studies/#webpage",
+      "property": "mainEntity",
+      "target": "https://raptorconsultinggroup.com/work/case-studies/#cases",
+      "page": "https://raptorconsultinggroup.com/work/case-studies/"
+    },
+    {
       "source": "https://raptorconsultinggroup.com/#organization",
       "property": "founder",
       "target": "https://raptorconsultinggroup.com/about/ricardo-canilao/#person",
@@ -2775,6 +2916,18 @@
       "page": "https://raptorconsultinggroup.com/work/systems/web-production-system/"
     },
     {
+      "source": "https://raptorconsultinggroup.com/work/systems/web-production-system/#webpage",
+      "property": "breadcrumb",
+      "target": "https://raptorconsultinggroup.com/work/systems/web-production-system/#breadcrumb",
+      "page": "https://raptorconsultinggroup.com/work/systems/web-production-system/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/work/systems/web-production-system/#webpage",
+      "property": "mainEntity",
+      "target": "https://raptorconsultinggroup.com/work/systems/web-production-system/#process",
+      "page": "https://raptorconsultinggroup.com/work/systems/web-production-system/"
+    },
+    {
       "source": "https://raptorconsultinggroup.com/#organization",
       "property": "founder",
       "target": "https://raptorconsultinggroup.com/about/ricardo-canilao/#person",
@@ -2802,6 +2955,18 @@
       "source": "https://raptorconsultinggroup.com/work/systems/hqcp/#webpage",
       "property": "about",
       "target": "https://raptorconsultinggroup.com/#organization",
+      "page": "https://raptorconsultinggroup.com/work/systems/hqcp/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/work/systems/hqcp/#webpage",
+      "property": "breadcrumb",
+      "target": "https://raptorconsultinggroup.com/work/systems/hqcp/#breadcrumb",
+      "page": "https://raptorconsultinggroup.com/work/systems/hqcp/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/work/systems/hqcp/#webpage",
+      "property": "mainEntity",
+      "target": "https://raptorconsultinggroup.com/work/systems/hqcp/#protocol",
       "page": "https://raptorconsultinggroup.com/work/systems/hqcp/"
     },
     {
@@ -2967,6 +3132,12 @@
       "page": "https://raptorconsultinggroup.com/insights/search/"
     },
     {
+      "source": "https://raptorconsultinggroup.com/insights/search/#webpage",
+      "property": "mainEntity",
+      "target": "https://raptorconsultinggroup.com/insights/search/#topics",
+      "page": "https://raptorconsultinggroup.com/insights/search/"
+    },
+    {
       "source": "https://raptorconsultinggroup.com/#organization",
       "property": "founder",
       "target": "https://raptorconsultinggroup.com/about/ricardo-canilao/#person",
@@ -3027,6 +3198,12 @@
       "page": "https://raptorconsultinggroup.com/insights/commerce/"
     },
     {
+      "source": "https://raptorconsultinggroup.com/insights/commerce/#webpage",
+      "property": "mainEntity",
+      "target": "https://raptorconsultinggroup.com/insights/commerce/#topics",
+      "page": "https://raptorconsultinggroup.com/insights/commerce/"
+    },
+    {
       "source": "https://raptorconsultinggroup.com/#organization",
       "property": "founder",
       "target": "https://raptorconsultinggroup.com/about/ricardo-canilao/#person",
@@ -3084,6 +3261,12 @@
       "source": "https://raptorconsultinggroup.com/insights/web-operations/#webpage",
       "property": "breadcrumb",
       "target": "https://raptorconsultinggroup.com/insights/web-operations/#breadcrumb",
+      "page": "https://raptorconsultinggroup.com/insights/web-operations/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/insights/web-operations/#webpage",
+      "property": "mainEntity",
+      "target": "https://raptorconsultinggroup.com/insights/web-operations/#topics",
       "page": "https://raptorconsultinggroup.com/insights/web-operations/"
     },
     {
@@ -3183,6 +3366,18 @@
       "page": "https://raptorconsultinggroup.com/work/case-studies/complex-local-service-search-architecture/"
     },
     {
+      "source": "https://raptorconsultinggroup.com/work/case-studies/complex-local-service-search-architecture/#webpage",
+      "property": "publisher",
+      "target": "https://raptorconsultinggroup.com/#organization",
+      "page": "https://raptorconsultinggroup.com/work/case-studies/complex-local-service-search-architecture/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/work/case-studies/complex-local-service-search-architecture/#webpage",
+      "property": "breadcrumb",
+      "target": "https://raptorconsultinggroup.com/work/case-studies/complex-local-service-search-architecture/#breadcrumb",
+      "page": "https://raptorconsultinggroup.com/work/case-studies/complex-local-service-search-architecture/"
+    },
+    {
       "source": "https://raptorconsultinggroup.com/work/case-studies/complex-local-service-search-architecture/#article",
       "property": "mainEntityOfPage",
       "target": "https://raptorconsultinggroup.com/work/case-studies/complex-local-service-search-architecture/#webpage",
@@ -3243,6 +3438,18 @@
       "page": "https://raptorconsultinggroup.com/work/case-studies/high-volume-website-production/"
     },
     {
+      "source": "https://raptorconsultinggroup.com/work/case-studies/high-volume-website-production/#webpage",
+      "property": "publisher",
+      "target": "https://raptorconsultinggroup.com/#organization",
+      "page": "https://raptorconsultinggroup.com/work/case-studies/high-volume-website-production/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/work/case-studies/high-volume-website-production/#webpage",
+      "property": "breadcrumb",
+      "target": "https://raptorconsultinggroup.com/work/case-studies/high-volume-website-production/#breadcrumb",
+      "page": "https://raptorconsultinggroup.com/work/case-studies/high-volume-website-production/"
+    },
+    {
       "source": "https://raptorconsultinggroup.com/work/case-studies/high-volume-website-production/#article",
       "property": "mainEntityOfPage",
       "target": "https://raptorconsultinggroup.com/work/case-studies/high-volume-website-production/#webpage",
@@ -3265,6 +3472,120 @@
       "property": "isPartOf",
       "target": "https://raptorconsultinggroup.com/work/case-studies/#webpage",
       "page": "https://raptorconsultinggroup.com/work/case-studies/high-volume-website-production/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/#organization",
+      "property": "founder",
+      "target": "https://raptorconsultinggroup.com/about/ricardo-canilao/#person",
+      "page": "https://raptorconsultinggroup.com/ai-training/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/#organization",
+      "property": "logo",
+      "target": "https://raptorconsultinggroup.com/#logo",
+      "page": "https://raptorconsultinggroup.com/ai-training/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/#website",
+      "property": "publisher",
+      "target": "https://raptorconsultinggroup.com/#organization",
+      "page": "https://raptorconsultinggroup.com/ai-training/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/ai-training/#webpage",
+      "property": "isPartOf",
+      "target": "https://raptorconsultinggroup.com/#website",
+      "page": "https://raptorconsultinggroup.com/ai-training/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/ai-training/#webpage",
+      "property": "mainEntity",
+      "target": "https://raptorconsultinggroup.com/ai-training/#service",
+      "page": "https://raptorconsultinggroup.com/ai-training/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/ai-training/#webpage",
+      "property": "about",
+      "target": "https://raptorconsultinggroup.com/ai-training/#service",
+      "page": "https://raptorconsultinggroup.com/ai-training/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/ai-training/#webpage",
+      "property": "author",
+      "target": "https://raptorconsultinggroup.com/about/ricardo-canilao/#person",
+      "page": "https://raptorconsultinggroup.com/ai-training/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/ai-training/#webpage",
+      "property": "breadcrumb",
+      "target": "https://raptorconsultinggroup.com/ai-training/#breadcrumb",
+      "page": "https://raptorconsultinggroup.com/ai-training/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/ai-training/#service",
+      "property": "provider",
+      "target": "https://raptorconsultinggroup.com/#organization",
+      "page": "https://raptorconsultinggroup.com/ai-training/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/ai-training/#service",
+      "property": "itemOffered",
+      "target": "https://raptorconsultinggroup.com/ai-training/#ai-essentials",
+      "page": "https://raptorconsultinggroup.com/ai-training/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/ai-training/#service",
+      "property": "itemOffered",
+      "target": "https://raptorconsultinggroup.com/ai-training/#business-operations",
+      "page": "https://raptorconsultinggroup.com/ai-training/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/ai-training/#service",
+      "property": "itemOffered",
+      "target": "https://raptorconsultinggroup.com/ai-training/#marketing-ecommerce",
+      "page": "https://raptorconsultinggroup.com/ai-training/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/ai-training/#service",
+      "property": "itemOffered",
+      "target": "https://raptorconsultinggroup.com/ai-training/#search-digital-growth",
+      "page": "https://raptorconsultinggroup.com/ai-training/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/ai-training/#service",
+      "property": "itemOffered",
+      "target": "https://raptorconsultinggroup.com/ai-training/#integration-advisory",
+      "page": "https://raptorconsultinggroup.com/ai-training/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/ai-training/#ai-essentials",
+      "property": "provider",
+      "target": "https://raptorconsultinggroup.com/#organization",
+      "page": "https://raptorconsultinggroup.com/ai-training/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/ai-training/#business-operations",
+      "property": "provider",
+      "target": "https://raptorconsultinggroup.com/#organization",
+      "page": "https://raptorconsultinggroup.com/ai-training/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/ai-training/#marketing-ecommerce",
+      "property": "provider",
+      "target": "https://raptorconsultinggroup.com/#organization",
+      "page": "https://raptorconsultinggroup.com/ai-training/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/ai-training/#search-digital-growth",
+      "property": "provider",
+      "target": "https://raptorconsultinggroup.com/#organization",
+      "page": "https://raptorconsultinggroup.com/ai-training/"
+    },
+    {
+      "source": "https://raptorconsultinggroup.com/ai-training/#integration-advisory",
+      "property": "provider",
+      "target": "https://raptorconsultinggroup.com/#organization",
+      "page": "https://raptorconsultinggroup.com/ai-training/"
     }
   ]
 }
