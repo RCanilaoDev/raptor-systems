@@ -46,7 +46,7 @@
   const messageLabel = form.elements.message.closest('label');
   fields.insertBefore(label, messageLabel);
   const style = document.createElement('style');
-  style.textContent = '#consultation-form .consultation-fields select{grid-column:1/-1;width:100%;min-width:0;padding:14px;border:1px solid #486884;background:#081321;color:#eef5fb;border-radius:3px;font:inherit;color-scheme:dark}#consultation-form .consultation-fields select:focus{outline:2px solid #67c9ff;outline-offset:3px}';
+  style.textContent = '#consultation-form .consultation-fields select{grid-column:1/-1;width:100%;min-width:0;box-sizing:border-box;min-height:54px;padding:14px 42px 14px 14px;border:1px solid #486884;background-color:#081321;background-image:linear-gradient(45deg,transparent 50%,#eef5fb 50%),linear-gradient(135deg,#eef5fb 50%,transparent 50%);background-position:right 21px center,right 15px center;background-size:6px 6px;background-repeat:no-repeat;color:#eef5fb;border-radius:3px;font:inherit;color-scheme:dark;-webkit-appearance:none;appearance:none;cursor:pointer}#consultation-form .consultation-fields select:focus{outline:2px solid #67c9ff;outline-offset:3px}@media(forced-colors:active){#consultation-form .consultation-fields select{-webkit-appearance:auto;appearance:auto;background-image:none}}';
   document.head.append(style);
 
   // General consultations also serve individuals and new businesses without sites.
