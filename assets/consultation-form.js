@@ -1,4 +1,4 @@
-/* One enhancement for both consultation forms. Static HTML keeps a native
+/* One enhancement for Raptor consultation forms. Static HTML keeps a native
    Web3Forms fallback, so no JavaScript or analytics consent is needed to inquire. */
 (() => {
   'use strict';
@@ -7,8 +7,16 @@
   const result = document.getElementById('consultation-result');
   const button = form.querySelector('button[type="submit"]');
   const fields = form.querySelector('.consultation-fields');
+  const path = location.pathname.replace(/index\.html$/, '');
+  const aiTraining = path === '/ai-training/';
   const website = form.elements.website;
-  if (!result || !button || !fields || !website || !form.elements.botcheck) return;
+  if (!result || !button || !fields || (!aiTraining && !website) || !form.elements.botcheck) return;
+  // Preview remains disabled until the owner connects the public provider form key.
+  if (aiTraining && (!form.elements.access_key?.value || form.elements.access_key.value === 'AI_TRAINING_PUBLIC_KEY_PENDING')) {
+    button.disabled = true;
+    form.addEventListener('submit', event => event.preventDefault());
+    return;
+  }
 
   const services = Object.freeze({
     not_sure: 'Not sure yet',
@@ -19,38 +27,42 @@
     web_operations: 'Website development and web operations',
     other: 'Other inquiry'
   });
-  const path = location.pathname.replace(/index\.html$/, '');
   const optimization = path === '/website-optimization/';
   const campaign = new URLSearchParams(location.search).get('source') === 'website-optimization';
-  const source = optimization ? 'website_optimization_page' :
+  const source = aiTraining ? 'ai_training_page' : optimization ? 'website_optimization_page' :
     campaign ? 'website_optimization_referral' : 'contact_page';
   const defaultInterest = optimization || campaign ? 'website_optimization' : 'not_sure';
 
   // Use a fixed taxonomy. No referrer, URL, UTM values or typed form values are
   // forwarded to analytics. Source describes the form's own entry route.
-  const label = document.createElement('label');
-  label.className = 'consultation-wide';
-  label.htmlFor = 'consult-service-interest';
-  label.append('What can we help you with? ');
-  const optional = document.createElement('span');
-  optional.textContent = '(optional)';
-  label.append(optional);
-  const interest = document.createElement('select');
-  interest.id = 'consult-service-interest';
-  interest.name = 'service_interest';
-  for (const [value, text] of Object.entries(services)) {
-    const option = new Option(text, value, value === defaultInterest, value === defaultInterest);
-    interest.add(option);
+  const trainingOptions = new Set(['Not sure where to begin','Business and team training','Individual AI coaching','AI workflow integration','AI strategy and advisory']);
+  let interest = aiTraining ? form.elements.training_interest : null;
+  if (aiTraining && !interest) return;
+  if (!aiTraining) {
+    const label = document.createElement('label');
+    label.className = 'consultation-wide';
+    label.htmlFor = 'consult-service-interest';
+    label.append('What can we help you with? ');
+    const optional = document.createElement('span');
+    optional.textContent = '(optional)';
+    label.append(optional);
+    interest = document.createElement('select');
+    interest.id = 'consult-service-interest';
+    interest.name = 'service_interest';
+    for (const [value, text] of Object.entries(services)) {
+      const option = new Option(text, value, value === defaultInterest, value === defaultInterest);
+      interest.add(option);
+    }
+    label.append(interest);
+    const messageLabel = form.elements.message.closest('label');
+    fields.insertBefore(label, messageLabel);
   }
-  label.append(interest);
-  const messageLabel = form.elements.message.closest('label');
-  fields.insertBefore(label, messageLabel);
   const style = document.createElement('style');
   style.textContent = '#consultation-form .consultation-fields select{grid-column:1/-1;width:100%;min-width:0;box-sizing:border-box;min-height:54px;padding:14px 42px 14px 14px;border:1px solid #486884;background-color:#081321;background-image:linear-gradient(45deg,transparent 50%,#eef5fb 50%),linear-gradient(135deg,#eef5fb 50%,transparent 50%);background-position:right 21px center,right 15px center;background-size:6px 6px;background-repeat:no-repeat;color:#eef5fb;border-radius:3px;font:inherit;color-scheme:dark;-webkit-appearance:none;appearance:none;cursor:pointer}#consultation-form .consultation-fields select:focus{outline:2px solid #67c9ff;outline-offset:3px}@media(forced-colors:active){#consultation-form .consultation-fields select{-webkit-appearance:auto;appearance:auto;background-image:none}}';
   document.head.append(style);
 
   // General consultations also serve individuals and new businesses without sites.
-  if (!optimization) {
+  if (!optimization && !aiTraining) {
     website.required = false;
     const marker = website.closest('label')?.querySelector('span');
     if (marker) marker.textContent = '(optional)';
@@ -58,7 +70,7 @@
   }
   form.dataset.raptorLeadReady = 'true';
 
-  const selection = () => Object.hasOwn(services, interest.value) ? interest.value : 'not_sure';
+  const selection = () => aiTraining ? 'ai_training' : Object.hasOwn(services, interest.value) ? interest.value : 'not_sure';
   let pending = false;
   let complete = false;
   let started = false;
@@ -90,7 +102,7 @@
         return false;
       }
     }
-    if (website.value.trim()) {
+    if (website?.value.trim()) {
       try {
         const url = new URL(website.value.trim());
         if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) throw new Error();
@@ -120,6 +132,11 @@
       for (const name of ['access_key', 'subject', 'from_name', 'name', 'email', 'website', 'phone', 'message']) {
         const field = form.elements.namedItem(name);
         if (field && field.value.trim()) payload[name] = field.value.trim();
+      }
+      if (aiTraining) {
+        const company = form.elements.company?.value.trim();
+        if (company) payload.company = company;
+        payload.training_interest = trainingOptions.has(interest.value) ? interest.value : 'Not sure where to begin';
       }
       payload.service_interest = services[service];
       payload.inquiry_source = source;
