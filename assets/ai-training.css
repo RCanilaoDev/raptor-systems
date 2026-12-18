@@ -291,7 +291,25 @@
   border: 0;
 }
 .ai-page .ai-tool h3 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
   overflow-wrap: anywhere;
+}
+/* Decorative marks follow the named cards in the AI Training tools grid.
+   ChatGPT's source has extra inset around the mark. */
+.ai-tools > :nth-child(1) { --platform-logo: url("ai-platforms/chatgpt.svg"); --logo-size: 150%; }
+.ai-tools > :nth-child(2) { --platform-logo: url("ai-platforms/claude.svg"); }
+.ai-tools > :nth-child(3) { --platform-logo: url("ai-platforms/gemini.svg"); }
+.ai-tools > :nth-child(4) { --platform-logo: url("ai-platforms/perplexity.svg"); }
+.ai-tools > :nth-child(5) { --platform-logo: url("ai-platforms/cursor.svg"); }
+.ai-tool h3::before {
+  content: "";
+  flex: none;
+  width: 40px;
+  height: 40px;
+  background: var(--platform-logo) center / var(--logo-size, contain) no-repeat;
 }
 .ai-page .ai-tool {
   padding: 26px 18px 21px;
@@ -373,6 +391,8 @@
   .ai-page .ai-relevant-links {grid-template-columns:repeat(2,minmax(0,1fr));}
   .ai-page .ai-tools {grid-template-columns:repeat(2,minmax(0,1fr));}
   .ai-page .ai-tools > :last-child {grid-column:1 / -1;}
+  .ai-page .ai-tool h3 {flex-direction:row;align-items:center;gap:12px;}
+  .ai-tool h3::before {width:32px;height:32px;}
 }
 @media (max-width: 760px) {
   .ai-page .ai-section-head > p {margin-top:0;}
