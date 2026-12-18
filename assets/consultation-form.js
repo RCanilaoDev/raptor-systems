@@ -1,17 +1,111 @@
+/* One enhancement for both consultation forms. Static HTML keeps a native
+   Web3Forms fallback, so no JavaScript or analytics consent is needed to inquire. */
 (() => {
+  'use strict';
   const form = document.getElementById('consultation-form');
-  if (!form) return;
+  if (!form || form.dataset.raptorLeadReady === 'true') return;
   const result = document.getElementById('consultation-result');
   const button = form.querySelector('button[type="submit"]');
+  const fields = form.querySelector('.consultation-fields');
+  const website = form.elements.website;
+  if (!result || !button || !fields || !website || !form.elements.botcheck) return;
+
+  const services = Object.freeze({
+    not_sure: 'Not sure yet',
+    ai_training: 'AI training and integration',
+    website_optimization: 'Website optimization',
+    technical_seo: 'Technical SEO and search architecture',
+    ecommerce: 'Ecommerce and Shopify',
+    web_operations: 'Website development and web operations',
+    other: 'Other inquiry'
+  });
+  const path = location.pathname.replace(/index\.html$/, '');
+  const optimization = path === '/website-optimization/';
+  const campaign = new URLSearchParams(location.search).get('source') === 'website-optimization';
+  const source = optimization ? 'website_optimization_page' :
+    campaign ? 'website_optimization_referral' : 'contact_page';
+  const defaultInterest = optimization || campaign ? 'website_optimization' : 'not_sure';
+
+  // Use a fixed taxonomy. No referrer, URL, UTM values or typed form values are
+  // forwarded to analytics. Source describes the form's own entry route.
+  const label = document.createElement('label');
+  label.className = 'consultation-wide';
+  label.htmlFor = 'consult-service-interest';
+  label.append('What can we help you with? ');
+  const optional = document.createElement('span');
+  optional.textContent = '(optional)';
+  label.append(optional);
+  const interest = document.createElement('select');
+  interest.id = 'consult-service-interest';
+  interest.name = 'service_interest';
+  for (const [value, text] of Object.entries(services)) {
+    const option = new Option(text, value, value === defaultInterest, value === defaultInterest);
+    interest.add(option);
+  }
+  label.append(interest);
+  const messageLabel = form.elements.message.closest('label');
+  fields.insertBefore(label, messageLabel);
+  const style = document.createElement('style');
+  style.textContent = '#consultation-form .consultation-fields select{grid-column:1/-1;width:100%;min-width:0;padding:14px;border:1px solid #486884;background:#081321;color:#eef5fb;border-radius:3px;font:inherit;color-scheme:dark}#consultation-form .consultation-fields select:focus{outline:2px solid #67c9ff;outline-offset:3px}';
+  document.head.append(style);
+
+  // General consultations also serve individuals and new businesses without sites.
+  if (!optimization) {
+    website.required = false;
+    const marker = website.closest('label')?.querySelector('span');
+    if (marker) marker.textContent = '(optional)';
+    button.textContent = 'Request a Consultation';
+  }
+  form.dataset.raptorLeadReady = 'true';
+
+  const selection = () => Object.hasOwn(services, interest.value) ? interest.value : 'not_sure';
   let pending = false;
   let complete = false;
-  form.addEventListener('input', () => {
+  let started = false;
+
+  // GTM maps ONLY this confirmed event to GA4 generate_lead. Existing
+  // optimization_form_success stays a campaign-specific breakdown, not a second lead.
+  function report(event, service) {
+    if (location.hostname !== 'raptorconsultinggroup.com' ||
+        !window.raptorConsent?.analytics || !Array.isArray(window.dataLayer)) return;
+    window.dataLayer.push({ event, service_interest: service, inquiry_source: source });
+  }
+
+  form.addEventListener('input', event => {
+    if (typeof event.target.setCustomValidity === 'function') event.target.setCustomValidity('');
+    if (event.target === form.elements.botcheck || started) return;
+    started = true;
     document.dispatchEvent(new CustomEvent('raptor:consultation-start'));
-  }, { once: true });
+    report('raptor_lead_started', selection());
+  });
+
+  function validRequest() {
+    // The existing honeypot complements Web3Forms' provider-side spam checks.
+    // Client checks alone do not authenticate callers or stop scripted abuse.
+    if (form.elements.botcheck.checked) return false;
+    for (const field of [form.elements.name, form.elements.message]) {
+      if (!field.value.trim()) {
+        field.setCustomValidity('Please enter meaningful text.');
+        form.reportValidity();
+        return false;
+      }
+    }
+    if (website.value.trim()) {
+      try {
+        const url = new URL(website.value.trim());
+        if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) throw new Error();
+      } catch {
+        website.setCustomValidity('Please enter a valid website address beginning with https:// or http://.');
+        form.reportValidity();
+        return false;
+      }
+    }
+    return form.reportValidity();
+  }
+
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    if (pending || complete || !form.reportValidity()) return;
-    if (form.elements.botcheck.checked) return;
+    if (pending || complete || !validRequest()) return;
     pending = true;
     button.disabled = true;
     button.textContent = 'Sending…';
@@ -20,7 +114,20 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
     try {
-      const payload = Object.fromEntries(new FormData(form));
+      const service = selection();
+      // Explicit allowlist: never collect or transmit unrelated DOM fields.
+      const payload = {};
+      for (const name of ['access_key', 'subject', 'from_name', 'name', 'email', 'website', 'phone', 'message']) {
+        const field = form.elements.namedItem(name);
+        if (field && field.value.trim()) payload[name] = field.value.trim();
+      }
+      payload.service_interest = services[service];
+      payload.inquiry_source = source;
+      if (!started) {
+        started = true;
+        document.dispatchEvent(new CustomEvent('raptor:consultation-start'));
+        report('raptor_lead_started', service);
+      }
       const response = await fetch(form.action, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -33,6 +140,7 @@
       form.reset();
       result.textContent = 'Thank you. Your consultation request has been received. Raptor will follow up using the contact details you provided.';
       button.textContent = 'Request received';
+      report('raptor_lead_confirmed', service);
       document.dispatchEvent(new CustomEvent('raptor:consultation-success'));
     } catch (error) {
       result.textContent = error.name === 'AbortError'
