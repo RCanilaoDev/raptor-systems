@@ -72,6 +72,7 @@
 .ai-consult h2 { max-width:750px; margin:0 auto 18px; }
 .ai-consult>p { max-width:720px; margin:0 auto 24px; }
 .ai-consult .hero-actions { justify-content:center; }
+.ai-page .ai-consult > .ai-location { margin-inline:auto; text-align:center; }
 .ai-page :is(a,summary):focus-visible { outline:2px solid var(--cyan); outline-offset:4px; }
 .ai-page [id] { scroll-margin-top:150px; }
 @media(max-width:1000px) {
