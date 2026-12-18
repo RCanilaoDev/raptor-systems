@@ -112,13 +112,30 @@ label.rc-row { cursor: pointer; }
   flex-wrap: wrap;
   align-items: center;
   gap: 0 16px;
-  margin-top: 5px;
-  font: 500 13px/1.5 Inter, system-ui, sans-serif;
-  text-transform: none;
-  letter-spacing: 0;
+  margin-top: 3px;
+  font: 650 11px/1.5 Inter, system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .085em;
 }
-.site-footer .rc-links :is(a,button) { color: #a2bed6; padding: 6px 0; text-decoration: underline; text-underline-offset: 4px; }
-.site-footer .rc-links :is(a,button):hover { color: #8ad8ff; }
+.site-footer .rc-links :is(a,button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  color: #a2bed6;
+  padding: 5px 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+.site-footer .rc-links :is(a,button):hover,
+.site-footer .rc-links :is(a,button):focus-visible { color: #8ad8ff; text-decoration: underline; }
+/* Preserve the hidden state until the existing consent script initializes. */
+.site-footer .rc-links [data-cookie-settings][hidden] { display: none; }
+@media (pointer: coarse) {
+  .site-footer .rc-links :is(a,button) { min-height: 44px; }
+}
 .site-footer .shell.footer-bottom { grid-template-columns: 1fr auto; padding-bottom: 24px; }
 .rc-copy { width: min(740px, calc(100% - 40px)); margin: auto; padding: clamp(42px,7vw,96px) 0 12px; }
 .rc-copy h1 { font-size: clamp(2.35rem,6vw,4.6rem); margin: 12px 0; line-height: 1.08; }
