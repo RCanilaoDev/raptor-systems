@@ -2,7 +2,7 @@
 
 ## Scope
 
-Contact and Website Optimization retain the native Web3Forms form and load the same adapter in `assets/consultation-form.js`. The adapter provides an optional service-interest selector, fixed-source identification, a website-optional general Contact rule, HTTP(S) validation, input preservation on failure, and a single confirmed-success signal. Website Optimization still requires a website. Services funnels to Contact; AI Training remains phone/email first. The static no-JavaScript fallback is unchanged and does not include the new selector or flexible website rule.
+Contact and Website Optimization retain the native Web3Forms form and load the same adapter in `assets/consultation-form.js`. The adapter provides an optional service-interest selector, fixed-source identification, a website-optional general Contact rule, HTTP(S) validation, input preservation on failure, and a single confirmed-success signal. Website Optimization still requires a website. Services funnels to Contact; AI Training has a dedicated inquiry form on the review branch with a static program selector, optional company/phone, and no required website. The public form key and email delivery must be configured before publishing. Phone and email remain available. The static no-JavaScript fallback is unchanged and does not include the new selector or flexible website rule.
 
 The existing provider honeypot, provider spam filtering, native validation, duplicate/pending guard, and Clarity form masking are retained. Client-side validation is not server-side abuse protection; check Web3Forms account plan/settings and separately configure a provider-enforced challenge/domain restriction after a staging delivery check. No account-level spam settings were changed by this commit.
 
@@ -11,9 +11,9 @@ The existing provider honeypot, provider spam filtering, native validation, dupl
 | Field | Allowed values |
 | --- | --- |
 | `service_interest` | `not_sure`, `ai_training`, `website_optimization`, `technical_seo`, `ecommerce`, `web_operations`, `other` |
-| `inquiry_source` | `contact_page`, `website_optimization_page`, `website_optimization_referral` |
+| `inquiry_source` | `contact_page`, `website_optimization_page`, `website_optimization_referral`, `ai_training_page` |
 
-The email payload includes a readable service label and fixed form-route label. It never includes arbitrary query parameters. These labels indicate form entry route and selected interest, not the user's original acquisition or an AEO attribution claim.
+The email payload includes a readable service label and fixed form-route label. AI Training sends the optional company and fixed training program only to the form provider; both are excluded from analytics. All AI Training page inquiries use service_interest=ai_training and inquiry_source=ai_training_page in analytics. It never includes arbitrary query parameters. These labels indicate form entry route and selected interest, not the user's original acquisition or an AEO attribution claim.
 
 | dataLayer event | Meaning | GA4 mapping |
 | --- | --- | --- |
@@ -27,4 +27,4 @@ GTM container: GTM-TZVZGCSP; existing GA4 stream G-FB25YXNJ0E. Create Data Layer
 
 ## QA and measurement
 
-Run `node scripts/validate_consultation_form.cjs` for mocked submissions. It checks the optional website, dedicated URL validation, allowlisted service/source, no PII in events, consent-off and preview exclusion, successful acceptance, provider failures, whitespace, honeypot and duplicate guard. It does not deliver emails or create analytics conversions. A live browser test should inspect both pages and source metadata, then run a separately identified controlled delivery check and reconcile the inbox with analytics. A successful provider acceptance does not guarantee delivery or qualification. Report those stages separately.
+Run `node scripts/validate_consultation_form.cjs` for mocked submissions. It checks the optional website, dedicated URL validation, allowlisted service/source, no PII in events, consent-off and preview exclusion, successful acceptance, provider failures, whitespace, honeypot and duplicate guard. It does not deliver emails or create analytics conversions. A live browser test should inspect all three pages and source metadata, then run a separately identified controlled delivery check and reconcile the inbox with analytics. A successful provider acceptance does not guarantee delivery or qualification. Report those stages separately.
