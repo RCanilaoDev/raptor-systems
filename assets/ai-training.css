@@ -60,7 +60,31 @@
 .ai-trust-card h3 { margin-bottom:6px; }
 .ai-trust-card .ai-audience { margin-bottom:16px; }
 .ai-trust-card .text-link { margin-top:auto; padding-top:6px; }
-.ai-faq { display:grid; gap:10px; max-width:960px; }
+.ai-page [aria-labelledby="faq-title"] .ai-section-head { display:block; }
+.ai-faq { display:grid; gap:10px; }
+@media (min-width: 1024px) {
+  .ai-page [aria-labelledby="faq-title"] > .shell {
+    --faq-outset: clamp(0px, 50vw - 620px, 60px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(37.5% - var(--faq-outset));
+    column-gap: 4%;
+  }
+  /* The heading and answers set the height. Reveal the artwork from the top
+     without resizing it as disclosures open or close. */
+  .ai-page [aria-labelledby="faq-title"] > .shell::after {
+    --art-height: 950px;
+    content: "";
+    grid-column: 2;
+    grid-row: 1 / 3;
+    margin-right: calc(-1 * var(--faq-outset));
+    margin-bottom: -24px;
+    max-height: var(--art-height);
+    background: url("raptor-consulting-ai-faq-side-banner-img.webp") center top / auto var(--art-height) no-repeat;
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+    mask-image: linear-gradient(#000 calc(100% - 100px), transparent);
+    pointer-events: none;
+  }
+}
 .ai-faq details { background:#0b1928; border:1px solid var(--ai-border); }
 .ai-faq summary { list-style:none; position:relative; cursor:pointer; color:var(--white); font-weight:650; line-height:1.45; padding:20px 48px 20px 22px; }
 .ai-faq summary::-webkit-details-marker { display:none; }
