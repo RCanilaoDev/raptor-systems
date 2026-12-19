@@ -1,0 +1,119 @@
+/* Contact and Website Optimization share the AI Training consultation layout. */
+.consultation-section {
+  padding-block: clamp(50px, 6.5vw, 90px);
+  scroll-margin-top: 150px;
+}
+.consultation-panel {
+  --cut: 20px;
+  --grid-line: rgba(109, 182, 237, .045);
+  position: relative;
+  isolation: isolate;
+  padding: clamp(28px, 6vw, 66px);
+  text-align: center;
+  background: linear-gradient(132deg, rgba(103,201,255,.23), rgba(43,86,126,.2) 42%, rgba(69,142,205,.32));
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+}
+/* Inset the grid by one pixel so the border follows both diagonal edges. */
+.consultation-panel::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: polygon(0 0, calc(100% - var(--cut) + 1px) 0, 100% calc(var(--cut) - 1px), 100% 100%, calc(var(--cut) - 1px) 100%, 0 calc(100% - var(--cut) + 1px));
+  background:
+    radial-gradient(ellipse at 95% 0%, rgba(44,126,196,.15), transparent 65%),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(0deg, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(145deg, #11263b 0%, #0b1929 43%, #06101b 100%);
+  background-size: auto, 38px 38px, 38px 38px, auto;
+  box-shadow: inset 0 1px 0 rgba(159,208,247,.1), inset 0 0 36px rgba(28,105,177,.055);
+}
+.consultation-panel::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  right: calc(var(--cut) + 8px);
+  width: clamp(24px, 4vw, 58px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(87,176,246,.55));
+  box-shadow: 0 5px 0 rgba(63,155,233,.13);
+  pointer-events: none;
+}
+.consultation-panel .section-label { margin-bottom: 14px; }
+.consultation-panel h2 {
+  max-width: 750px;
+  margin: 0 auto 18px;
+  font-size: clamp(1.85rem, 3.45vw, 2.8rem);
+  letter-spacing: -.035em;
+  line-height: 1.14;
+  text-wrap: balance;
+}
+.consultation-panel p { line-height: 1.65; }
+.consultation-panel > p {
+  max-width: 720px;
+  margin: 0 auto 24px;
+  color: var(--silver);
+  text-wrap: balance;
+}
+.consultation-panel form {
+  max-width: 850px;
+  margin: 30px auto 14px;
+  text-align: left;
+}
+.consultation-panel .consultation-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.consultation-panel label {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) 1fr;
+  align-items: baseline;
+  gap: 8px 6px;
+  min-width: 0;
+  font-weight: 650;
+  color: #eef5fb;
+}
+.consultation-panel label span { font-size: .85rem; color: #abc0d2; font-weight: 400; }
+.consultation-panel .consultation-wide { grid-column: 1 / -1; }
+.consultation-panel label :is(input, textarea, select) {
+  grid-column: 1 / -1;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 14px;
+  border: 1px solid #486884;
+  border-radius: 3px;
+  background-color: #081321;
+  color: #eef5fb;
+  font: inherit;
+}
+.consultation-panel label :is(input, select) { min-height: 54px; }
+.consultation-panel textarea { min-height: 130px; resize: vertical; }
+.consultation-panel :is(input, textarea, select):focus,
+.consultation-panel a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+.consultation-panel .consultation-note { margin: 22px 0; font-size: .9rem; color: #abc0d2; }
+.consultation-panel .consultation-note a { text-decoration: underline; }
+.consultation-panel button:disabled { opacity: .65; cursor: not-allowed; }
+.consultation-panel #consultation-result {
+  min-height: 1.6em;
+  margin: 14px 0 0;
+  overflow-wrap: anywhere;
+  font-size: .92rem;
+  color: #abc0d2;
+}
+@media (max-width: 760px) {
+  .consultation-section { scroll-margin-top: 110px; }
+}
+@media (max-width: 600px) {
+  .consultation-panel .consultation-fields { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .consultation-panel label.consultation-wide { display: block; text-wrap: pretty; }
+  .consultation-panel .consultation-wide span { display: inline-block; }
+  .consultation-panel .consultation-wide :is(select, textarea) { display: block; margin-top: 8px; }
+  .consultation-panel .button { width: 100%; white-space: normal; text-align: center; }
+}
