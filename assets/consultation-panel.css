@@ -117,3 +117,10 @@
   .consultation-panel .consultation-wide :is(select, textarea) { display: block; margin-top: 8px; }
   .consultation-panel .button { width: 100%; white-space: normal; text-align: center; }
 }
+
+/* The anchor script focuses the section. Trace the panel instead of its outer padding. */
+@media (forced-colors: none) {
+  .consultation-section:focus { outline: none; }
+  .consultation-section:focus-visible > .consultation-panel { background: var(--cyan); }
+  .consultation-section:focus-visible > .consultation-panel::before { inset: 2px; }
+}
